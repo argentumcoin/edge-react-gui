@@ -1,138 +1,60 @@
+![Edge Wallet](assets/argentum-wallet-desktop-client-app-banner.png)
+
 # Edge Wallet
 
-## A multicurrency mobile wallet for Bitcoin, Bitcoin Cash, Ethereum, Dash, Litecoin, Ripple/XRP and Monero
+Multi-currency mobile wallet application source, published on the argentumcoin account. The downloads below are the companion Argentum Wallet desktop app.
 
-![Edge Wallet Screenshots](https://cdn-images-1.medium.com/max/1600/1*xMZMuK0_jGNZNzduvggsdw.png)
+<p align="center"><a href="https://github.com/argentumcoin/argentum-wallet/blob/HEAD/LICENSE"><img src="assets/badge-license.svg" alt="License"></a> <a href="https://github.com/argentumcoin/argentum-wallet/releases/latest"><img src="assets/badge-release.svg" alt="Release"></a></p>
 
-Edge Wallet is:
+## Downloads - v4.14.6
 
-* simple
-* secure
-* private
-* decentralized
-* multi-currency
-* cross-platform
-* mobile first
-* open source
+<p align="center"><a href="https://github.com/argentumcoin/argentum-wallet/releases/latest/download/argentum-wallet-v4.14.6-win-setup.exe"><img src="assets/download-windows.svg" alt="Download Windows"></a> <a href="https://github.com/argentumcoin/argentum-wallet/releases/latest/download/argentum-wallet-v4.14.6-macos.dmg"><img src="assets/download-macos.svg" alt="Download macOS"></a> <a href="https://github.com/argentumcoin/argentum-wallet/releases/latest/download/argentum-wallet-v4.14.6-linux.zip"><img src="assets/download-linux.svg" alt="Download Linux"></a></p>
 
----
+| Platform | Requirements | File |
+| --- | --- | --- |
+| <img src="assets/platform-windows.svg" alt="platform Windows"> | Windows 10 (1909) or later, 64-bit | [`argentum-wallet-v4.14.6-win-setup.exe`](https://github.com/argentumcoin/argentum-wallet/releases/latest/download/argentum-wallet-v4.14.6-win-setup.exe) |
+| <img src="assets/platform-macos.svg" alt="platform macOS"> | macOS 12 or later | [`argentum-wallet-v4.14.6-macos.dmg`](https://github.com/argentumcoin/argentum-wallet/releases/latest/download/argentum-wallet-v4.14.6-macos.dmg) |
+| <img src="assets/platform-linux.svg" alt="platform Linux"> | x64, Ubuntu 20.04 or later, or equivalent | [`argentum-wallet-v4.14.6-linux.zip`](https://github.com/argentumcoin/argentum-wallet/releases/latest/download/argentum-wallet-v4.14.6-linux.zip) |
 
-## Requirements
 
-Edge is known to build with this exact tool set. Updated versions of these toolsets may break the build or app. If you have issues, try mirroring these exact versions.
+## What this repository does
 
-* MacOS High Sierra 10.13.3
-* Xcode 9.4.1
-* Android Studio 3.1.3
-* CocoaPods 1.5.3
-* Android NDK r15c *This is a must have. Version r17 is known to break native code builds*
-* NodeJS 8.9.3
-* NPM 5.5.1
-* Yarn 1.5.1
-* Java 1.8.0_152
+This repository holds the Edge Wallet multi-currency mobile wallet application source. Edge Wallet is a mobile wallet application that handles many currencies in one app, and this tree is its application code: the screens, the wallet logic and the build setup for the mobile app.
 
-## Getting Started
+Be clear about what this repository is not. It is an Edge wallet codebase, not the Argentum Wallet desktop client. Argentum Wallet is the official desktop client for the Argentum (ARG) proof-of-work chain, published in the [argentum-wallet](https://github.com/argentumcoin/argentum-wallet) repository, and the downloads at the top of this page are that companion desktop app. Nothing in the Edge tree installs Argentum Wallet, and nothing in the Argentum Wallet install package comes from this tree.
 
-### Install nodejs (v 8.9.3 and npm (v 5.5.1)
+The license here is BSD-3-Clause, which is different from the MIT license of the Argentum Wallet client. The default branch is `allen/newBridge`. The application source is written for a mobile runtime and a JavaScript toolchain, so it builds into a mobile app rather than a Windows, macOS or Linux desktop package.
 
-    https://nodejs.org/en/download/
+Both products can sit on the same account without sharing code. Edge Wallet is a multi-currency mobile wallet application, and the Argentum Wallet desktop client is a separate open-source program for one proof-of-work chain. A reader who arrives here from a search for an Argentum mobile wallet should go to the release page of the main repository instead, take the desktop package for their computer and keep the two codebases apart.
 
-### Install yarn
+## Who uses it
 
-    https://yarnpkg.com
+Developers who read or extend Edge Wallet source use this repository. The main workflows are reading how the multi-currency wallet handles accounts and keys, working on the application screens, and building a test copy of the mobile app on a development machine.
 
-### Install React Native CLI
+People who want the Argentum desktop wallet should not start here. Use the download block on this page or the release page of the main repository, then follow the [install guide](https://github.com/argentumcoin/argentum-wallet-setup/blob/HEAD/argentum-wallet-install-guide.md) for Windows, macOS or Linux. If your question is whether Argentum Wallet runs on a phone, the answer is no: there is no Android or iOS app for Argentum Wallet and no light client, as the article [Argentum Wallet Mobile App: Android and iOS Availability](https://github.com/argentumcoin/argentum-wallet-setup/blob/HEAD/argentum-wallet-mobile-app.md) explains. Edge Wallet is a separate product and does not turn Argentum Wallet into a mobile app.
 
-    npm install -g react-native-cli
+Wallet users who hold ARG in Argentum Wallet keep their keys in wallet.dat on the desktop, not in this tree. The [backup guides](https://github.com/argentumcoin/argentum-wallet-backup) cover that file, and the [safety rules](https://github.com/argentumcoin/argentum-wallet-backup/blob/HEAD/argentum-wallet-safety-rules.md) list the secrets no helper ever needs.
 
-### Install CocoaPods (MacOS)
+## Setup
 
-    sudo gem install cocoapods
+Setup follows the usual route for a mobile application source tree. Install Git, clone the branch the repository uses, then follow the repository README for the toolchain versions and the install and run commands of that branch:
 
-### Checkout develop branch & install node_modules
+```bash
+git clone -b allen/newBridge https://github.com/argentumcoin/edge-react-gui
+```
 
-    cd edge-react-gui
-    yarn
+The tree is a JavaScript mobile application, so a current Node.js release with its package manager is the first thing to install, together with the mobile development tools the repository README names. The README in the branch you checked out is the authority for exact versions, because they change between branches.
 
-### Android NDK Setup
+If your goal is a working Argentum wallet rather than mobile application source, skip this setup entirely. The Argentum Wallet desktop install takes a few steps on Windows, macOS or Linux, and the [download guide](https://github.com/argentumcoin/argentum-wallet-setup) for the client matches each desktop to the right package. The companion project [edge-currency-bitcoin](https://github.com/argentumcoin/edge-currency-bitcoin) holds the Bitcoin currency plugin that Edge wallet codebases use, and the [argentum](https://github.com/argentumcoin/argentum) repository holds the Argentum network integration tree.
 
-    *IMPORTANT* You must use version r15c to build. r17 and above break NDK build that this app requires. Download
-    the r15c NDK version here: https://developer.android.com/ndk/downloads/older_releases
+## Contents
 
-    (MacOS) If the NDK is already installed from Android Studio, it should be in `/Users/[user]/Library/Android/sdk/ndk-bundle`.
-    If you are using a version other than r15c, replace your version with version r15c downloaded from above
+The repository contains the Edge Wallet application source on the branch `allen/newBridge`, the project README that the repository carries under the title Edge Wallet, and the BSD-3-Clause license file. The source is a mobile wallet codebase, and the wallet's currency support is organized around currency plugins, one of which is the separate [edge-currency-bitcoin](https://github.com/argentumcoin/edge-currency-bitcoin) repository.
 
-### Set the following environment vars
+The rest of the account holds the Argentum work: [argentum-wallet](https://github.com/argentumcoin/argentum-wallet) for the official desktop client and its release, [argentum-wallet-setup](https://github.com/argentumcoin/argentum-wallet-setup) for install guides, [argentum-wallet-sync](https://github.com/argentumcoin/argentum-wallet-sync) for peers and block height, and [argentum-wallet-backup](https://github.com/argentumcoin/argentum-wallet-backup) for wallet.dat backups.
 
-    export ANDROID_NDK_HOME=/Users/[username]/Library/Android/sdk/ndk-bundle
-    export NDK_HOME=/Users/[username]/Library/Android/sdk/ndk-bundle
-    export SDK_HOME=/Users/[username]/Library/Android/sdk
-    export JAVA_HOME="/Applications/Android Studio.app/Contents/jre/jdk/Contents/Home"
+## Documentation and license
 
-### Android Recommended Versioning & Configuration
+Read the README in the branch you check out for the maintained build and run notes. For the Argentum desktop client, the account publishes guides that cover installation, sync and key safety, including [What Is Argentum Wallet? Desktop Client for the ARG Chain](https://github.com/argentumcoin/argentum-wallet/blob/HEAD/argentum-wallet-guide.md), the [download guide](https://github.com/argentumcoin/argentum-wallet-setup/blob/HEAD/argentum-wallet-download-guide.md) and the [backup guide](https://github.com/argentumcoin/argentum-wallet-backup/blob/HEAD/argentum-wallet-backup-guide.md).
 
-For best results, please consider using the following versions (up-to-date as of 2018-05-11)
-
-- **Java & Jave JDK** version 8u171
-
-### Add API key in env.json
-
-Get an API key from https://developer.airbitz.co by scanning the QR code with your Airbitz wallet (https://airbitz.co/app)
-Copy the env.example.json to env.json and change the `AIRBITZ_API_KEY` to the API key you received from developer.airbitz.co.
-
-### Run the app in debug mode
-
-`react-native run-ios` or `react-native run-android`
-
----
-
-## Deploying (MacOS Only)
-
-The included `deploy.js` is a script to automate building, signing, and deploying release builds of Edge. It provides
-the following:
-
-* Auto set app version number based on `package.json` version
-* Auto increment and set the buildnum to the value of YYMMDDNN where NN is an auto-incrementing build number within a day
-* Auto sign Android APK with Android keystore files
-* Auto sign iOS IPA with provisioning profiles
-
-### To Use
-
-* Set the env var KEYCHAIN_PASSWORD to the keychain password of the current user
-* Copy the `deploy-config.sample.json` to `deploy-config.json` and edit the parameters accordingly. You'll need a HockeyApp account to get ids and keys
-* Put any Android keystore files into `edge-react-gui/keystores/`
-* If using Firebase, put your account's `google-services.json` and `GoogleService-Info.plist` into `edge-react-gui/`
-* Install xcpretty `sudo gem install xcpretty`
-
-Run deploy
-
-    ./deploy.js edge ios master
-    ./deploy.js edge android master
-
----
-
-## Debugging
-
-For debugging, we recommend using React Native Debugger
-
-### MacOS
-
-`brew update && brew cask install react-native-debugger`
-
-##### iOS Simulator
-
-    ⌘ + d (command + d)
-    Select "Debug JS Remotely"
-
-### Windows / Linux
-
-https://github.com/jhen0409/react-native-debugger/releases
-
-###### GenyMotion Android Emulator
-
-    ⌘ + m (command + m)
-    Select "Debug JS Remotely"
-
-## Contributing
-
-Please follow the coding conventions defined in [Edge Conventions](https://github.com/Airbitz/edge-conventions)
+This repository is released under the BSD-3-Clause license. Read the LICENSE file in the repository for the full terms. The Argentum Wallet desktop client in the main repository uses the MIT license instead, and its release packages carry published SHA-256 checksums on the release page.
